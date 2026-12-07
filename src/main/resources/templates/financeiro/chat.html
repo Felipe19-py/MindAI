@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Financeiro — MindAI</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar(setor='FINANCEIRO')}"></nav>
+
+<div class="container" style="padding-top:1rem">
+<div class="chat-layout">
+
+    <!-- ── Chat principal ── -->
+    <div class="chat-main">
+        <div class="chat-header">
+            <span class="sector-badge badge-fin">📊 Financeiro</span>
+            <strong>Assistente Financeiro e Econômico</strong>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-ia">
+                <strong>🤖 Assistente IA</strong>
+                Olá! Sou o assistente financeiro. Posso ajudar com:<br><br>
+                • Análise de receitas, despesas e lucros<br>
+                • Cálculo de médias, totais e variações %<br>
+                • Geração de gráficos interativos (barras, linhas, pizza)<br>
+                • Identificação de tendências financeiras<br>
+                • Relatórios e interpretações econômicas<br><br>
+                Cole seus dados financeiros no campo abaixo e clique em
+                <strong>"Gerar Gráfico"</strong> para visualizar, ou faça uma pergunta!
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <!-- Área para colar dados financeiros -->
+            <textarea id="dados-grafico" class="chat-input"
+                      placeholder="Cole aqui seus dados financeiros para gerar gráfico...
+Exemplo:
+Mês,Receita,Despesa
+Janeiro,85000,62000
+Fevereiro,92000,58000
+Março,78000,71000"
+                      rows="5" style="font-size:.82rem"></textarea>
+
+            <div style="display:flex;gap:.5rem">
+                <button class="btn btn-fin" onclick="calcularLocal()" style="flex:1">Calcular sem IA</button>
+                <button class="btn btn-fin" onclick="gerarGrafico()" style="flex:1">
+                    📊 Gerar Gráfico com IA
+                </button>
+            </div>
+
+            <div class="input-row">
+                <textarea id="chat-input" class="chat-input"
+                          data-setor="FINANCEIRO"
+                          placeholder="Ou faça uma pergunta financeira..."
+                          rows="2"></textarea>
+                <button class="btn btn-fin" onclick="enviarMensagem('FINANCEIRO')">
+                    ➤ Enviar
+                </button>
+            </div>
+            <div th:replace="~{fragments/anexo :: anexo(setor='FINANCEIRO')}"></div>
+        </div>
+    </div>
+
+    <!-- ── Sidebar ── -->
+    <div class="chat-sidebar">
+
+        <div class="sidebar-card">
+            <h4>💡 Prompts Rápidos</h4>
+            <div class="quick-prompts">
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Calcule o lucro líquido, margem de lucro e variação percentual mensal com estes dados:')">
+                    💰 Calcular lucro e margem
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Identifique o mês com maior e menor desempenho e explique as possíveis causas:')">
+                    📈 Análise de desempenho
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Calcule a média mensal e projete os próximos 3 meses com base na tendência:')">
+                    🔮 Projeção futura
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Gere um resumo executivo dos dados financeiros para apresentar à diretoria:')">
+                    📋 Resumo executivo
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Quais departamentos estão acima do orçamento? Sugira cortes de custo.')">
+                    ✂️ Análise de custos
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-card">
+            <h4>📋 Dados de Exemplo</h4>
+            <div style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem">
+                Clique para usar dados de exemplo:
+            </div>
+            <button class="btn btn-outline btn-sm" style="width:100%;margin-bottom:.4rem"
+                onclick="usarExemplo('mensal')">
+                📅 Receitas mensais
+            </button>
+            <button class="btn btn-outline btn-sm" style="width:100%;margin-bottom:.4rem"
+                onclick="usarExemplo('departamento')">
+                🏢 Custos por departamento
+            </button>
+            <button class="btn btn-outline btn-sm" style="width:100%"
+                onclick="usarExemplo('trimestral')">
+                📆 Balanço trimestral
+            </button>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+<script>
+const exemplos = {
+    mensal: `Mês,Receita,Despesa,Lucro
+Janeiro,85000,62000,23000
+Fevereiro,92000,58000,34000
+Março,78000,71000,7000
+Abril,95000,64000,31000
+Maio,110000,72000,38000
+Junho,88000,69000,19000`,
+
+    departamento: `Departamento,Orçamento,Gasto Real
+RH,45000,48200
+TI,120000,115800
+Financeiro,35000,34100
+Comercial,90000,98500
+Operações,75000,72300
+Marketing,55000,61200`,
+
+    trimestral: `Trimestre,Receita,CMV,Despesas,Lucro
+1T2024,280000,140000,85000,55000
+2T2024,310000,155000,92000,63000
+3T2024,295000,148000,88000,59000
+4T2024,340000,170000,95000,75000`
+};
+
+function usarExemplo(tipo) {
+    document.getElementById('dados-grafico').value = exemplos[tipo];
+}
+</script>
+
+</body>
+</html>

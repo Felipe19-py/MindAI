@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TI — MindAI</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar(setor='TI')}"></nav>
+
+<div class="container" style="padding-top:1rem">
+<div class="chat-layout">
+
+    <!-- ── Chat principal ── -->
+    <div class="chat-main">
+        <div class="chat-header">
+            <span class="sector-badge badge-ti">💻 TI</span>
+            <strong>Assistente de Suporte Técnico</strong>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-ia">
+                <strong>🤖 Assistente IA</strong>
+                Olá! Sou o assistente de TI. Posso ajudar com:<br><br>
+                • Criar e classificar tickets automaticamente<br>
+                • Sugerir soluções para problemas técnicos<br>
+                • Responder dúvidas sobre hardware e software<br>
+                • Auxiliar na documentação de chamados<br><br>
+                Use o formulário ao lado para criar um ticket, ou digite sua dúvida abaixo!
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <div class="input-row">
+                <textarea id="chat-input" class="chat-input"
+                          data-setor="TI"
+                          placeholder="Digite sua dúvida técnica..."
+                          rows="2"></textarea>
+                <button class="btn btn-ti" onclick="enviarMensagem('TI')">
+                    ➤ Enviar
+                </button>
+            </div>
+            <div th:replace="~{fragments/anexo :: anexo(setor='TI')}"></div>
+        </div>
+    </div>
+
+    <!-- ── Sidebar ── -->
+    <div class="chat-sidebar">
+
+        <!-- Formulário de criação de ticket -->
+        <div class="sidebar-card">
+            <h4>🎫 Criar Ticket com IA</h4>
+            <div style="display:flex;flex-direction:column;gap:.6rem">
+                <input id="ticket-solicitante" type="text"
+                       class="chat-input" placeholder="Seu nome" style="resize:none;padding:.5rem .75rem"/>
+                <input id="ticket-titulo" type="text"
+                       class="chat-input" placeholder="Título do problema"
+                       style="resize:none;padding:.5rem .75rem"/>
+                <textarea id="ticket-descricao" class="chat-input"
+                          placeholder="Descreva o problema em detalhes..."
+                          rows="4"></textarea>
+                <button id="btn-criar-ticket" class="btn btn-ti" onclick="criarTicket()">
+                    🎫 Criar Ticket com IA
+                </button>
+            </div>
+        </div>
+
+        <!-- Prompts rápidos -->
+        <div class="sidebar-card">
+            <h4>💡 Prompts Rápidos</h4>
+            <div class="quick-prompts">
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Como resolver problema de computador lento no Windows?')">
+                    🐌 Computador lento
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Não consigo acessar minha conta de e-mail corporativo. O que fazer?')">
+                    📧 Acesso ao e-mail
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('A impressora não está imprimindo. Quais são os passos para solucionar?')">
+                    🖨️ Impressora com problema
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('A internet está lenta. Como diagnosticar o problema de rede?')">
+                    🌐 Internet lenta
+                </button>
+            </div>
+        </div>
+
+        <!-- Lista de tickets -->
+        <div class="sidebar-card">
+            <h4>📋 Tickets Recentes</h4>
+            <div id="tickets-lista" style="font-size:.82rem;color:var(--muted)">
+                <button class="btn btn-outline btn-sm" style="width:100%" onclick="carregarTickets()">
+                    🔄 Carregar tickets
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+
+<script th:src="@{/js/app.js}"></script>
+<script>
+// Carrega os tickets salvos no banco e exibe na sidebar
+async function carregarTickets() {
+    const lista = document.getElementById('tickets-lista');
+    lista.innerHTML = '<span style="color:var(--muted)">Carregando...</span>';
+
+    try {
+        const resp = await fetch('/api/ti/tickets');
+        const tickets = await resp.json();
+
+        if (!tickets.length) {
+            lista.innerHTML = '<span>Nenhum ticket cadastrado.</span>';
+            return;
+        }
+
+        lista.replaceChildren();
+        for (const t of tickets.slice(0,6)) {
+            const bloco=criar('p','#'+t.id+' '+t.titulo+' · '+t.prioridade+' · '+t.status);
+            bloco.style.marginBottom='10px';
+            lista.append(bloco);
+        }
+        exportar(lista,'Chamados de TI',tickets.map(t=>[t.id,t.titulo,t.categoria,t.prioridade,t.status,t.descricao].join('  |  ')).join('\n'));
+    } catch(e) {
+        lista.innerHTML = '<span style="color:var(--danger)">Erro ao carregar.</span>';
+    }
+}
+</script>
+
+</body>
+</html>

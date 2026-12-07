@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindAI · Painel</title><link rel="stylesheet" href="/css/style.css">
+<script defer src="/js/painel.js"></script></head>
+<body><nav th:replace="~{fragments/navbar :: navbar(setor='')}"></nav>
+<main class="painel">
+<header><div><small>ESPAÇO DE TRABALHO</small><h1>Visão geral</h1></div><span id="estado" role="status">Consultando o H2…</span></header>
+<div class="metricas" id="metricas"></div>
+<div class="grade">
+<section id="rotinas"><small>HABILIDADES</small><h2>O que você quer analisar?</h2>
+<p>Use uma habilidade salva ou crie uma tarefa a partir de um documento.</p>
+<label>Habilidade<select id="salvas"><option value="">Criar nova habilidade</option></select></label>
+<label>Documento ou dados<input type="file" id="anexo" accept=".pdf,.xlsx,.xls,.docx,.txt,.csv,.tsv,.md,.json"></label>
+<textarea id="dados" rows="6" maxlength="30000" aria-label="Dados para análise" placeholder="Cole um texto ou uma tabela aqui. Para um balanço, use Mês;Receita;Despesa."></textarea>
+<div class="linha"><button id="exemplo">Usar vendas fictícias</button><button id="detectar">Sugestão local</button><button id="sugerirIA">Sugerir com Gemini</button></div><p>“Sugerir com Gemini” envia o conteúdo acima à IA para propor tarefas.</p><div id="sugestoes"></div>
+<div id="nova">
+<label>Tarefa sugerida<select id="tipo"><option value="financeiro">Balanço e margem · sem internet</option><option value="resumo">Resumir documento · IA</option><option value="tarefas">Extrair tarefas e prazos · IA</option><option value="personalizada">Personalizar instruções · IA</option></select></label>
+<label>Nome para reutilizar<input id="nome" maxlength="100" placeholder="Ex. Fechamento mensal"></label>
+<div id="opcoes" hidden><label>Agente<select id="agentes"></select></label><label>Orientações<textarea id="regras" rows="3" maxlength="2000" placeholder="Ex. destaque os prazos e cite a página de origem, quando disponível."></textarea></label></div>
+</div>
+<p id="aviso"></p><div class="linha"><button id="salvar">Salvar habilidade</button><button class="principal" id="rodar">Calcular agora</button></div>
+<p id="feedback" role="status"></p>
+</section>
+<aside><section><small>ATIVIDADE</small><h2>Análises recentes</h2><div id="historico"></div></section>
+<section id="empresa"><small>MEMÓRIA EMPRESARIAL</small><h2>Minha empresa</h2>
+<p>Os agentes e as habilidades com IA usam este perfil nas próximas consultas. Evite dados sigilosos.</p>
+<label>Perfil e procedimentos<textarea id="perfil" rows="5" maxlength="12000" placeholder="Nome, segmento, horários, serviços e regras internas"></textarea></label>
+<label>Importar texto de referência<input type="file" id="ref" accept=".pdf,.docx,.txt,.md,.csv,.xlsx,.xls"></label>
+<button id="guardar">Salvar perfil</button><p role="status" id="confirmacao"></p></section></aside>
+</div>
+<section id="resultado" hidden><small>RELATÓRIO</small><h2 id="titulo"></h2><div id="relato"></div><div id="grafico"></div><div id="baixar"></div></section>
+<details id="sobre"><summary>Sobre o MindAI</summary><p>Spring Boot • Java 17 • H2 • Thymeleaf • LangChain4j • Gemini. Este espaço é identificado pelo cookie deste navegador. A limpeza de cookies remove o acesso. Os relatórios ficam salvos no H2.</p></details>
+</main></body></html>

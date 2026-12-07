@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>RH — MindAI</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar(setor='RH')}"></nav>
+
+<div class="container" style="padding-top:1rem">
+<div class="chat-layout">
+
+    <!-- ── Área principal de chat ── -->
+    <div class="chat-main">
+        <div class="chat-header">
+            <span class="sector-badge badge-rh">👥 RH</span>
+            <strong>Assistente de Recursos Humanos</strong>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <!-- Mensagem de boas-vindas -->
+            <div class="msg msg-ia">
+                <strong>🤖 Assistente IA</strong>
+                Olá! Sou o assistente de RH. Posso ajudar com:<br><br>
+                • Análise de dados de funcionários (cole uma planilha em texto)<br>
+                • Relatórios de desempenho e rotatividade<br>
+                • Insights sobre a equipe<br>
+                • Cálculo de médias salariais e de desempenho<br><br>
+                Como posso ajudar?
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <!-- Campo de dados extras (planilha colada) -->
+            <textarea id="dados-extra" class="chat-input"
+                      placeholder="(Opcional) Cole aqui dados de funcionários, planilha CSV, relatório..."
+                      rows="3" style="font-size:.82rem;color:var(--muted)"></textarea>
+
+            <div class="input-row">
+                <textarea id="chat-input" class="chat-input"
+                          data-setor="RH"
+                          placeholder="Digite sua pergunta ou instrução..."
+                          rows="2"></textarea>
+                <button class="btn btn-rh" onclick="enviarMensagem('RH')">
+                    ➤ Enviar
+                </button>
+            </div>
+
+            <div th:replace="~{fragments/anexo :: anexo(setor='RH')}"></div>
+        </div>
+    </div>
+
+    <!-- ── Sidebar ── -->
+    <div class="chat-sidebar">
+
+        <div class="sidebar-card">
+            <h4>💡 Prompts Rápidos</h4>
+            <div class="quick-prompts">
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Calcule a média de desempenho e salário dos funcionários abaixo:')">
+                    📊 Calcular médias
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Identifique funcionários com desempenho abaixo da média e sugira ações de melhoria:')">
+                    ⚠️ Desempenho abaixo da média
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Analise a distribuição de funcionários por departamento e sugira insights:')">
+                    🏢 Distribuição por departamento
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Gere um relatório resumido de RH com os principais indicadores:')">
+                    📋 Gerar relatório de RH
+                </button>
+                <button class="quick-btn"
+                    onclick="usarPromptRapido('Analise a rotatividade e sugira estratégias de retenção de talentos:')">
+                    🔄 Análise de rotatividade
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-card">
+            <h4>📋 Exemplo de dados CSV</h4>
+            <div style="font-size:.78rem;color:var(--muted);background:var(--bg);
+                        border-radius:6px;padding:.75rem;line-height:1.6;font-family:monospace">
+                Nome,Depto,Salario,Desempenho,AnosEmpresa<br>
+                Ana Silva,RH,4500,8.5,3<br>
+                João Lima,TI,7000,9.1,5<br>
+                Maria Costa,Fin,5200,6.8,2<br>
+                Pedro Alves,RH,4100,5.2,1
+            </div>
+            <button class="btn btn-outline btn-sm" style="margin-top:.5rem;width:100%"
+                onclick="document.getElementById('dados-extra').value=
+                'Nome,Depto,Salario,Desempenho,AnosEmpresa\nAna Silva,RH,4500,8.5,3\nJoão Lima,TI,7000,9.1,5\nMaria Costa,Financeiro,5200,6.8,2\nPedro Alves,RH,4100,5.2,1\nCarlos Ramos,TI,8500,9.5,8\nJulia Souza,Financeiro,6300,7.2,4'">
+                📋 Usar estes dados
+            </button>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<!-- Scripts -->
+
+<script th:src="@{/js/app.js}"></script>
+
+</body>
+</html>

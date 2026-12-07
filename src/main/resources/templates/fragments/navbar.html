@@ -1,0 +1,14 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><body>
+<nav th:fragment="navbar(setor)" class="mindnav">
+<link rel="stylesheet" href="/css/mind.css">
+<script src="/js/mind.js"></script>
+<a href="/" class="marca"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#86ebcc"/><path d="M7 23V9l9 10 9-10v14" fill="none" stroke="#123934" stroke-width="3"/></svg>MindAI</a>
+<div><small>TRABALHO</small>
+<a href="/" th:classappend="${setor == ''} ? 'atual'">Visão geral</a>
+<a href="/#rotinas">Habilidades</a><a href="/agentes" th:classappend="${setor == 'MEUS_AGENTES'} ? 'atual'">Meus agentes</a>
+<a href="/agente" th:classappend="${setor == 'AGENTE'} ? 'atual'">Criar agente</a>
+<small>SETORES</small><a href="/rh" th:classappend="${setor == 'RH'} ? 'atual'">Recursos humanos</a>
+<a href="/ti" th:classappend="${setor == 'TI'} ? 'atual'">Suporte de TI</a>
+<a href="/financeiro" th:classappend="${setor == 'FINANCEIRO'} ? 'atual'">Financeiro</a></div>
+<div><a href="/#empresa">Minha empresa</a><a href="/#sobre">Sobre o MindAI</a></div>
+</nav></body></html>

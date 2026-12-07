@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title th:text="${agente.nome} + ' — Chat'">Chat do agente</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/agente.css}">
+    <script defer th:src="@{/js/agente-chat.js}"></script>
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar(setor='MEUS_AGENTES')}"></nav>
+<main class="container agentes-page" id="agente-chat" th:attr="data-id=${agente.id}">
+    <div class="chat-layout">
+        <section class="chat-main">
+            <header class="chat-header"><strong th:text="${agente.nome}">Nome do agente</strong></header>
+            <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div id="chat-vazio" th:if="${#lists.isEmpty(mensagens)}" class="msg msg-ia">
+                    <p>Seu agente está pronto. Escreva uma pergunta ou anexe um documento para começar.</p>
+                </div>
+                <article th:each="mensagem : ${mensagens}" class="msg"
+                         th:classappend="${mensagem.remetente == 'USUARIO'} ? 'msg-user' : 'msg-ia'">
+                    <strong th:text="${mensagem.remetente == 'USUARIO'} ? 'Você' : 'Assistente'">Autor</strong>
+                    <p class="agente-mensagem" th:text="${mensagem.conteudo}">Mensagem</p>
+                </article>
+            </div>
+            <form id="conversar" class="chat-input-area">
+                <label for="chat-input">Sua mensagem</label>
+                <div class="input-row">
+                    <textarea id="chat-input" class="chat-input" rows="3" maxlength="2000" placeholder="O que você precisa resolver?"></textarea>
+                    <button type="submit" id="btn-enviar" class="btn btn-primary">Enviar</button>
+                </div>
+                <div th:replace="~{fragments/anexo :: anexo(setor='AGENTE')}"></div>
+                <p id="chat-status" role="status"></p>
+            </form>
+        </section>
+        <aside class="chat-sidebar">
+            <div class="sidebar-card">
+                <h2 th:text="${agente.loja}">Negócio</h2>
+                <p class="agente-funcao" th:text="${agente.funcao}">Função</p>
+                <p>As mensagens são salvas para você continuar depois.</p>
+                <a href="/agentes">Voltar para Meus agentes</a>
+            </div>
+        </aside>
+    </div>
+</main>
+</body>
+</html>

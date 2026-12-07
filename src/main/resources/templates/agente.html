@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Crie seu assistente</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/agente.css}">
+    <script defer th:src="@{/js/agente.js}"></script>
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar(setor='AGENTE')}"></nav>
+<main class="wizard">
+    <p class="eyebrow">IA para o seu negócio</p>
+    <h1>Vamos criar seu assistente?</h1>
+    <p>Responda uma pergunta por vez. Depois, ensine o que ele precisa saber e experimente.</p>
+    <p id="progresso" aria-live="polite"></p>
+    <progress id="barra" max="7" value="1" aria-label="Progresso da criação"></progress>
+    <form id="criacao">
+        <section id="pergunta">
+            <h2><label id="rotulo" for="resposta"></label></h2>
+            <p id="ajuda"></p>
+            <textarea id="resposta" rows="4" required aria-describedby="ajuda"></textarea>
+            <div class="acoes"><button id="voltar" type="button">Voltar</button><button type="submit">Continuar</button></div>
+        </section>
+    </form>
+    <section id="documentos" hidden>
+        <h2>O que seu assistente precisa conhecer?</h2>
+        <p>Envie cardápios, catálogos ou regras do negócio em PDF, Excel (XLSX/XLS), Word (DOCX), TXT, CSV, TSV, MD ou JSON.
+            Até 5 MB por arquivo e 30 mil caracteres de texto no total. PDFs precisam ter texto selecionável;
+            arquivos de texto devem estar em UTF-8.</p>
+        <p>O conteúdo será enviado ao provedor de IA configurado para sugerir tarefas. Envie apenas informações que deseja compartilhar.</p>
+        <label for="arquivo">Adicionar arquivo</label><input id="arquivo" type="file" accept=".pdf,.xlsx,.xls,.docx,.txt,.csv,.tsv,.md,.json">
+        <p id="arquivos" aria-live="polite"></p>
+        <label for="conhecimento">Informações do negócio (você também pode escrever ou corrigir aqui)</label>
+        <textarea id="conhecimento" rows="8" maxlength="30000" placeholder="Produtos, preços, horários, prazos e regras..."></textarea>
+        <div class="acoes"><button id="voltar-documentos" type="button">Voltar</button><button id="analisar" type="button">Sugerir tarefas com IA</button><button id="continuar-sem-ia" type="button">Definir tarefas manualmente</button></div>
+    </section>
+    <section id="revisao" hidden>
+        <h2>Revise e experimente</h2>
+        <p id="resumo"></p>
+        <label for="nome-agente">Nome do agente</label>
+        <input id="nome-agente" type="text" maxlength="120" required placeholder="Ex.: Atendimento da loja">
+        <label for="instrucoes">Tarefas e orientações sugeridas — edite como preferir</label>
+        <textarea id="instrucoes" rows="12" maxlength="6000"></textarea>
+        <div class="acoes"><button id="salvar-agente" type="button">Salvar agente e abrir chat</button><button id="editar" type="button">Rever informações</button><button id="salvar" type="button">Salvar rascunho neste navegador</button></div>
+        <p>Ao salvar o agente, ele aparece em <a href="/agentes">Meus agentes</a> com um chat próprio e histórico salvo.
+            Volte pelo mesmo navegador para acessar seus agentes. Os testes abaixo são conversas independentes.</p>
+        <h2>Teste seu assistente</h2>
+        <form id="teste"><label for="mensagem">O que você perguntaria a ele?</label><textarea id="mensagem" rows="3" maxlength="2000" required></textarea><button type="submit">Enviar teste</button></form>
+        <div id="conversa" aria-live="polite"></div>
+    </section>
+    <p id="status" role="status"></p>
+</main>
+</body>
+</html>

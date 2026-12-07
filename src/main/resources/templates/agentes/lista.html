@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Meus agentes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/agente.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar(setor='MEUS_AGENTES')}"></nav>
+<main class="container agentes-page">
+    <div class="agentes-heading">
+        <div><h1>Meus agentes</h1><p>Escolha um assistente para abrir seu chat e continuar a conversa.</p></div>
+        <a class="btn btn-primary" href="/agente">Criar agente</a>
+    </div>
+    <section th:if="${#lists.isEmpty(agentes)}" class="agentes-empty">
+        <h2>Seu primeiro agente começa aqui</h2>
+        <p>Defina as tarefas, adicione as informações do negócio e salve. Seu agente ficará disponível nesta página.</p>
+        <a href="/agente" class="btn btn-primary">Criar meu primeiro agente</a>
+    </section>
+    <div class="sector-grid">
+        <a th:each="agente : ${agentes}" th:href="@{/agentes/{id}(id=${agente.id})}" class="sector-card agente">
+            <h2 class="sector-title" th:text="${agente.nome}">Nome do agente</h2>
+            <p class="agente-negocio" th:text="${agente.loja}">Negócio</p>
+            <p class="sector-desc" th:text="${agente.funcao}">Função do agente</p>
+            <span class="agente-open">Abrir chat →</span>
+        </a>
+    </div>
+    <p class="agentes-note">Os agentes e as conversas ficam salvos. Use este mesmo navegador para voltar a acessá-los.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<body>
+<div th:fragment="anexo(setor)" class="chat-attachment">
+    <label for="file-upload">Anexar documento</label>
+    <div class="attachment-controls">
+        <input type="file" id="file-upload" accept=".pdf,.xlsx,.xls,.docx,.txt,.csv,.tsv,.md,.json"
+               aria-describedby="arquivo-ajuda"/>
+        <button type="button" id="btn-upload" class="btn btn-outline btn-sm"
+                th:attr="data-setor=${setor}" onclick="fazerUpload(this.dataset.setor)">
+            Analisar arquivo
+        </button>
+    </div>
+    <small id="arquivo-ajuda">PDF, Excel (XLSX/XLS), Word (DOCX), TXT, CSV, TSV, MD ou JSON.
+        Até 5 MB e 30 mil caracteres por arquivo. PDFs precisam ter texto selecionável.</small>
+</div>
+</body>
+</html>

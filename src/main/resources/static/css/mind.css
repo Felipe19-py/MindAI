@@ -1,0 +1,35 @@
+body{padding-left:222px;background:#f4f7f6;color:#1b3335;font-family:"Segoe UI",Arial,sans-serif;--primary:#123e3a;--accent:#097564;--bg:#f4f7f6;--border:#dae5e2;--muted:#506965}
+.mindnav{position:fixed;inset:0 auto 0 0;width:222px;background:#102f30;display:flex;flex-direction:column;overflow:auto;padding:27px 16px;z-index:8}
+.mindnav div:last-child{margin-top:auto;padding-top:24px}
+.mindnav a{display:flex;align-items:center;gap:10px;color:#dbebea;padding:11px 13px;text-decoration:none;font-size:14px;border-radius:8px;margin:3px 0}
+.mindnav a:hover,.mindnav a.atual{background:#24514e;color:#adf5db}
+.mindnav .marca{font-weight:700;font-size:24px;color:white;letter-spacing:-1px;padding-top:0}
+.mindnav small,.painel small{font-size:11px;letter-spacing:1.6px;font-weight:700;color:#137362}
+.mindnav small{display:block;color:#93b8b5;margin:32px 13px 10px}
+.painel{max-width:1320px;margin:auto;padding:36px 4%;line-height:1.5}
+.painel header,.linha,.exportar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.painel h1{font-size:34px;letter-spacing:-1.4px}.painel h2{font-size:21px;letter-spacing:-.5px;margin:4px 0 8px}
+.painel p,.painel summary,#estado{font-size:14px;color:#506965;margin:10px 0}
+#estado{background:#e0eeea;border-radius:20px;padding:7px 13px}
+.metricas,.grade{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);margin:22px 0}
+.metricas>div,.painel section{background:white;border:1px solid #d9e5e1;border-radius:16px;padding:22px;min-width:0}
+.metricas>div{font-size:14px;color:#526966;padding:16px 21px}
+.metricas strong{display:block;font-size:29px;color:#193f3e;font-weight:600}
+.grade{grid-template-columns:1.65fr 1fr;align-items:start}
+.grade aside{min-width:0}.grade aside section+section{margin-top:18px}
+.painel label{display:block;font-size:14px;font-weight:600;margin-top:15px}
+.painel :is(input,select,textarea){width:100%;display:block;background:#fafcfb;color:#183a38;border:1px solid #ccdbd7;border-radius:8px;padding:10px;font:14px/1.5 "Segoe UI",sans-serif;margin:6px 0 12px;resize:vertical}
+.painel button,.exportar button{cursor:pointer;font:600 13px "Segoe UI",sans-serif;padding:10px 14px;color:#125e52;background:#f4faf8;border:1px solid #c5ddd7;border-radius:8px}
+.painel button.principal{background:#096957;color:white;border-color:#096957}
+.painel button:hover,.exportar button:hover{filter:brightness(.92)}.painel button:disabled{opacity:.6;cursor:wait}
+#historico{max-height:260px;overflow:auto}#historico button{width:100%;display:block;text-align:left;background:white;border:0;border-bottom:1px solid #dae5e2;border-radius:0;overflow-wrap:anywhere}
+#historico span{display:block;color:#617470;font-weight:400;margin-top:5px}
+#relato,#impressao{white-space:pre-wrap;overflow-wrap:anywhere}
+#feedback,#confirmacao{color:#136052;font-weight:600}
+.exportar{justify-content:flex-start;margin:12px 0 0;gap:6px}.exportar button{font-size:12px;padding:6px 10px}
+.barras{max-height:380px;overflow:auto;margin:18px 0}.barras>div{display:grid;grid-template-columns:minmax(60px,1fr) 2fr minmax(90px,1fr);align-items:center;gap:8px;font-size:13px;padding:6px 0;overflow-wrap:anywhere}
+.barras i{display:block;background:#0d8876;height:15px;border-radius:3px}.barras b{text-align:right;font-variant-numeric:tabular-nums}
+.chat-layout{height:calc(100vh - 50px)}.chart-container{flex-shrink:0}
+@media(max-width:1020px){body{padding:0}.mindnav{position:static;width:100%;padding:10px;flex-direction:row;align-items:center;gap:8px}.mindnav div,.mindnav div:last-child{display:flex;padding:0;margin:0}.mindnav a{white-space:nowrap;padding:8px}.mindnav small{display:none}.grade{grid-template-columns:1fr}.chat-layout{height:auto}}
+@media(max-width:650px){.metricas{grid-template-columns:1fr 1fr;gap:8px}.painel{padding:18px 12px}.painel section{padding:16px}.metricas>div{padding:12px}.painel h1{font-size:28px}}
+@media print{body{padding:0;background:white}body:has(#impressao)>:not(#impressao){display:none!important}#impressao{font:11pt/1.6 Arial;color:#123}#impressao h1{margin-bottom:22px}}
