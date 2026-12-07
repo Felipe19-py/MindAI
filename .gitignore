@@ -1,0 +1,21 @@
+# Credenciais e dados locais
+.env
+.env.*
+!.env.example
+*.mv.db
+*.trace.db
+/data/
+
+# Maven e IDE
+/target/
+*.class
+*.jar
+.idea/
+*.iml
+.vscode/
+
+# Temporários
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
